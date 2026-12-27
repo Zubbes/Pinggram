@@ -1,0 +1,6 @@
+{
+  "name": "Chime",
+  "description": "Chrome extension that plays customizable sound alerts whenever you receive a new Instagram message.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
