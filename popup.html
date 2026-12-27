@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinggram</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img src="icons/icon48.png" alt="" class="brand-icon" width="28" height="28" />
+        <div class="brand-text">
+          <div class="brand">Pinggram</div>
+          <div id="statusText" class="subtitle">Active · Glass Drop</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+        </button>
+        <button id="testBtn" class="btn-secondary" type="button">Test</button>
+        <label class="switch" aria-label="Enable Instagram message alerts">
+          <input id="enabledToggle" type="checkbox" />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+    </header>
+
+    <section class="volume-row">
+      <div class="row-label">
+        <span>Alert volume</span>
+        <span id="volumeValue" class="mono">80%</span>
+      </div>
+      <input id="volumeSlider" type="range" min="0" max="100" step="1" />
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Pinggram tone options">
+      <button class="tab active" data-tab="presets" role="tab" aria-selected="true" type="button">Presets</button>
+      <button class="tab" data-tab="custom" role="tab" aria-selected="false" type="button">Custom</button>
+      <button class="tab" data-tab="upload" role="tab" aria-selected="false" type="button">Upload</button>
+    </nav>
+
+    <main class="content">
+      <section id="panel-presets" class="panel active" role="tabpanel">
+        <div id="presetList" class="preset-list"></div>
+      </section>
+
+      <section id="panel-custom" class="panel" role="tabpanel">
+        <div class="field">
+          <div class="row-label"><span>Waveform</span></div>
+          <div id="waveGroup" class="seg-group">
+            <button type="button" data-wave="sine">Sine</button>
+            <button type="button" data-wave="triangle">Triangle</button>
+            <button type="button" data-wave="square">Square</button>
+            <button type="button" data-wave="sawtooth">Saw</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="row-label"><span>Pitch</span><span id="freqVal" class="mono">784 Hz</span></div>
+          <input id="freqSlider" type="range" min="220" max="1400" step="4" />
+        </div>
+
+        <div class="field">
+          <div class="row-label"><span>Second note</span></div>
+          <select id="intervalSelect">
+            <option value="none">Single note</option>
+            <option value="0">Unison</option>
+            <option value="3">Minor 3rd</option>
+            <option value="4">Major 3rd</option>
+            <option value="5">Perfect 4th</option>
+            <option value="7">Perfect 5th</option>
+            <option value="12">Octave</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="row-label"><span>Decay</span><span id="decayVal" class="mono">260 ms</span></div>
+          <input id="decaySlider" type="range" min="80" max="900" step="10" />
+        </div>
+
+        <div class="field">
+          <div class="row-label"><span>Brightness</span><span id="brightVal" class="mono">4200 Hz</span></div>
+          <input id="brightSlider" type="range" min="600" max="8000" step="100" />
+        </div>
+
+        <div class="field">
+          <div class="row-label"><span>Repeats</span></div>
+          <div id="repeatGroup" class="seg-group">
+            <button type="button" data-repeat="1">1x</button>
+            <button type="button" data-repeat="2">2x</button>
+            <button type="button" data-repeat="3">3x</button>
+          </div>
+        </div>
+
+        <button id="useCustomBtn" class="btn-primary full" type="button">Preview and use custom tone</button>
+      </section>
+
+      <section id="panel-upload" class="panel" role="tabpanel">
+        <p class="hint">Upload an MP3, WAV, OGG, or M4A clip up to 1.5 MB. Stored locally in your browser.</p>
+        <label class="upload-box" for="audioFileInput">
+          <span id="uploadLabel">Choose audio file</span>
+          <input id="audioFileInput" type="file" accept="audio/*" hidden />
+        </label>
+        <div id="uploadStatus" class="upload-status"></div>
+        <div id="uploadActions" class="upload-actions" hidden>
+          <button id="useUploadBtn" class="btn-primary" type="button">Use uploaded clip</button>
+          <button id="removeUploadBtn" class="btn-secondary" type="button">Remove</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="defaults.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

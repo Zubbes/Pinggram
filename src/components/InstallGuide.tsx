@@ -146,6 +146,21 @@ export function InstallGuide({ onDownload, isDownloading }: InstallGuideProps) {
       </section>
 
       <section className="max-w-3xl space-y-2 border-t border-line pt-6 text-sm text-ink-muted">
+        <h2 className="font-display text-base font-semibold text-ink">
+          If Chrome says “Manifest file is missing or unreadable”
+        </h2>
+        <p>
+          Make sure you extract the <span className="font-mono text-xs text-ink">.zip</span> first
+          (Chrome cannot load a zip file directly), then select the folder that directly contains{' '}
+          <span className="font-mono text-xs text-ink">manifest.json</span>,{' '}
+          <span className="font-mono text-xs text-ink">background.js</span>,{' '}
+          <span className="font-mono text-xs text-ink">content.js</span>,{' '}
+          <span className="font-mono text-xs text-ink">popup.html</span>, and{' '}
+          <span className="font-mono text-xs text-ink">icons/</span>.
+        </p>
+      </section>
+
+      <section className="max-w-3xl space-y-2 border-t border-line pt-6 text-sm text-ink-muted">
         <h2 className="font-display text-base font-semibold text-ink">Multi-chat reliability</h2>
         <p>
           Right-click your Instagram tab and choose <span className="font-semibold text-ink">Pin</span>{' '}

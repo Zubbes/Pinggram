@@ -24,5 +24,13 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist"]
+  "exclude": [
+    "dist",
+    "audio-engine.js",
+    "background.js",
+    "content.js",
+    "defaults.js",
+    "offscreen.js",
+    "popup.js"
+  ]
 }
